@@ -9,25 +9,22 @@ from zinnia.admin.entry import EntryAdmin
 from zinnia.admin.forms import EntryAdminForm
 from zinnia.settings import ENTRY_BASE_MODEL
 
-if 'ckeditor_uploader' in settings.INSTALLED_APPS:
-    from ckeditor_uploader.widgets import CKEditorUploadingWidget as CKEditor
-else:
-    from ckeditor.widgets import CKEditorWidget as CKEditor
-
+# CKEditor 5 support
+from django_ckeditor_5.widgets import CKEditor5Widget
 
 CONFIG_NAME = 'zinnia-content'
-CKEDITOR_CONFIG = getattr(settings, 'CKEDITOR_CONFIGS', {})
-if CONFIG_NAME not in CKEDITOR_CONFIG:
+CKEDITOR_5_CONFIG = getattr(settings, 'CKEDITOR_5_CONFIGS', {})
+if CONFIG_NAME not in CKEDITOR_5_CONFIG:
     CONFIG_NAME = 'default'
 
 
 class EntryAdminCKEditorForm(EntryAdminForm):
     """
-    Define the CKEditor widget for the content field.
+    Define the CKEditor 5 widget for the content field.
     """
     content = forms.CharField(
         label=_('Content'), required=False,
-        widget=CKEditor(config_name=CONFIG_NAME))
+        widget=CKEditor5Widget(config_name=CONFIG_NAME))
 
 
 class EntryAdminCKEditorMixin(object):
